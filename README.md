@@ -9,10 +9,7 @@ Helper lib for building angular projects with nix
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
     flake-utils.url = "github:numtide/flake-utils";
-    angular-builder = {
-      url = "github:junglerobba/angular-flake-builder";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    angular-builder.url = "github:junglerobba/angular-flake-builder";
   };
 
   outputs =
@@ -23,7 +20,7 @@ Helper lib for building angular projects with nix
         pkgs = inputs.nixpkgs.legacyPackages.${system};
         nodejs = pkgs.nodejs_20;
         src = pkgs.lib.cleanSource ./.;
-        lib = inputs.angular-builder.lib.${system} {
+        lib = (inputs.angular-builder.lib pkgs) {
           # uses `pkgs.nodejs` by default
           nodejsPackage = nodejs;
           # `packageRoot` can be provided instead of these two
